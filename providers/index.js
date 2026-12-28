@@ -24,6 +24,14 @@ const BUILTIN_PROVIDERS = [
   require('./mistral'),
   require('./opencode'),
   require('./antigravity'),
+  require('./cursor'),
+  require('./windsurf'),
+  require('./gemini'),
+  require('./zed'),
+  require('./qwen'),
+  require('./amp'),
+  require('./factory'),
+  require('./kiro'),
 ];
 
 let PROVIDERS = BUILTIN_PROVIDERS;

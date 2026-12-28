@@ -2,7 +2,7 @@
 
 A small always-on-top Windows widget that shows your AI usage quotas across providers in one place. One bar per usage window, with a countdown to the next reset.
 
-Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral**, **OpenCode Go** and **Google Antigravity**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral**, **OpenCode Go**, **Google Antigravity**, **Cursor**, **Windsurf**, **Gemini CLI**, **Zed**, **Qwen / Model Studio**, **Amp**, **Factory Droid** and **Kiro**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Also available in: [Português (pt-BR)](docs/README.pt-BR.md) · [Español](docs/README.es.md)
 
@@ -74,12 +74,20 @@ Most of these services do not offer an official quota API for subscriptions, so 
 | Mistral | `api.mistral.ai/v1/billing/usage` + `/v1/billing/subscription` | API key with billing access |
 | OpenCode Go | `opencode.ai/zen/go/v1/usage` (console endpoint) | Go API key in Settings |
 | Google Antigravity | Local Antigravity CLI (`agy usage --json`) | Signed-in `agy` CLI (v1.5.22+) enabled in Settings |
+| Cursor | `cursor.com/api/usage-summary` | Sign in via the button |
+| Windsurf | `windsurf.com/_backend/.../GetPlanStatus` | Sign in via the button |
+| Gemini CLI | `cloudcode-pa.googleapis.com/v1internal:retrieveUserQuota` | Signed-in Gemini CLI login enabled in Settings |
+| Zed | `cloud.zed.dev/frontend/billing/usage` | Sign in via the button |
+| Qwen / Model Studio | `dashscope.aliyuncs.com/api/v1/quotas` | API key in Settings |
+| Amp | `ampcode.com/api/internal` (`userDisplayBalanceInfo`) | Access token in Settings |
+| Factory Droid | `api.factory.ai/api/billing/limits` | API key in Settings |
+| Kiro | `q.<region>.amazonaws.com` (`GetUsageLimits`) | API key (and optional profile ARN) in Settings |
 
 Each provider lives in its own file under [`providers/`](providers), so a broken endpoint is a one-file fix.
 
 Notes:
 
-- Only **Claude** and **ChatGPT** use browser sign-in. **Google Antigravity** reads your quotas locally from the signed-in `agy` CLI (`agy usage --json`, v1.5.22+). Every other service uses an API key in Settings.
+- **Claude**, **ChatGPT**, **Cursor**, **Windsurf** and **Zed** use browser sign-in. **Google Antigravity** reads your quotas locally from the signed-in `agy` CLI (`agy usage --json`, v1.5.22+), and **Gemini CLI** reads the signed-in Gemini CLI credentials (`~/.gemini/oauth_creds.json`). Every other service uses an API key or token in Settings.
 - Google/Apple sign-in inside an embedded window is often refused by the provider. Use email code/link sign-in instead.
 - Ollama's newer plans meter a monthly USD credit (Pro $60, Max $300), not session/weekly limits. Set the renewal day in Settings if the estimate is off.
 - Unknown internal limits returned by Claude are hidden by default; you can show them in Settings.

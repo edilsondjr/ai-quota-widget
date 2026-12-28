@@ -5,8 +5,11 @@ const assert = require('node:assert/strict');
 const { PROVIDERS } = require('../providers');
 const { fields, secretKeys, meta, coerce, hasPlaintextSecrets, configForDisk } = require('../providers/settings');
 
-test('only Claude and ChatGPT expose browser sign-in', () => {
-  assert.deepEqual(PROVIDERS.filter((p) => p.loginUrl).map((p) => p.id), ['claude', 'chatgpt']);
+test('browser sign-in providers are declared with a loginUrl', () => {
+  assert.deepEqual(
+    PROVIDERS.filter((p) => p.loginUrl).map((p) => p.id),
+    ['claude', 'chatgpt', 'cursor', 'windsurf', 'zed']
+  );
 });
 
 test('secret keys are derived from the provider declarations', () => {
@@ -24,6 +27,10 @@ test('secret keys are derived from the provider declarations', () => {
     'xaiManagementKey',
     'mistralApiKey',
     'opencodeApiKey',
+    'qwenApiKey',
+    'ampApiKey',
+    'factoryApiKey',
+    'kiroApiKey',
   ]);
 });
 

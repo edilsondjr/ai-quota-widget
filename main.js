@@ -93,6 +93,14 @@ const DEFAULTS = {
     mistral: false,
     opencode: false,
     antigravity: false,
+    cursor: false,
+    windsurf: false,
+    gemini: false,
+    zed: false,
+    qwen: false,
+    amp: false,
+    factory: false,
+    kiro: false,
   },
   hiddenWindows: {},
   providerIntervals: {},
@@ -111,6 +119,9 @@ const DEFAULTS = {
   claudeShowUnknown: false,
   antigravityUseCli: false,
   antigravityCliPath: '',
+  geminiUseCli: false,
+  geminiCredsPath: '',
+  kiroProfileArn: '',
 };
 
 let win = null;

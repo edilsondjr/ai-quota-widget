@@ -2,6 +2,21 @@
 
 All notable changes to Quota Widget. Versions follow SemVer.
 
+## 0.17.0 - 2026-12-28
+
+### Added
+
+- **Cursor** provider (browser sign-in) with included, auto and API usage windows.
+- **Windsurf** provider (browser sign-in) with daily and weekly quota windows.
+- **Zed** provider (browser sign-in) with token spend and edit-prediction limits.
+- **Gemini CLI** provider reading the local signed-in credentials (`~/.gemini/oauth_creds.json`) for Code Assist quotas.
+- **Qwen / Model Studio** provider with an API key, monthly spend limit, per-model quotas and balance.
+- **Amp** provider with an access token, free daily quota, subscription usage and credits.
+- **Factory Droid** provider with an API key, standard and Droid Core windows plus extra-usage balance.
+- **Kiro** provider with an API key and optional profile ARN, credits and free-trial windows.
+- Browser sign-in profiles for Cursor, Windsurf and Zed; all new providers are local-only and use the existing encrypted settings storage.
+- Translations for the new providers in all six UI languages.
+
 ## 0.16.0 - 2026-12-28
 
 ### Added

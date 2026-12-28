@@ -92,15 +92,24 @@ async function getHidden(id, origin) {
   return win;
 }
 
-async function pageFetch(id, origin, url, headers = {}) {
+async function pageFetch(id, origin, url, headers = {}, opts = {}) {
   const win = await getHidden(id, origin);
+  const method = opts.method || 'GET';
+  const body = opts.body != null ? JSON.stringify(opts.body) : null;
   const js = `(async () => {
     try {
-      const r = await fetch(${JSON.stringify(url)}, { credentials: 'include', headers: ${JSON.stringify(headers)} });
+      const init = { credentials: 'include', headers: ${JSON.stringify(headers)}, method: ${JSON.stringify(method)} };
+      ${body !== null ? `init.body = ${JSON.stringify(body)};` : ''}
+      const r = await fetch(${JSON.stringify(url)}, init);
       const t = await r.text();
       return { status: r.status, url: r.url, text: t };
     } catch (e) { return { status: 0, error: String(e) }; }
   })()`;
+  return win.webContents.executeJavaScript(js);
+}
+
+async function pageEval(id, origin, js) {
+  const win = await getHidden(id, origin);
   return win.webContents.executeJavaScript(js);
 }
 
@@ -118,4 +127,4 @@ async function clearSession(id) {
 // fetch using the Electron network stack (for API-key endpoints, no cookies)
 const netFetch = (...args) => electron().net.fetch(...args);
 
-module.exports = { partitionFor, cleanUA, hardenSession, hardenWebContents, pageFetch, clearSession, dropHidden, netFetch };
+module.exports = { partitionFor, cleanUA, hardenSession, hardenWebContents, pageFetch, pageEval, clearSession, dropHidden, netFetch };

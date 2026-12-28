@@ -65,6 +65,18 @@ test('every window key a provider can return has a label', () => {
     'ag_gemini_weekly',
     'ag_3p_5h',
     'ag_3p_weekly',
+    'daily',
+    'cursor_included',
+    'cursor_auto',
+    'cursor_api',
+    'gemini_daily',
+    'zed_tokens',
+    'zed_predictions',
+    'factory_core_5h',
+    'factory_core_weekly',
+    'factory_core_monthly',
+    'kiro_credits',
+    'kiro_free_trial',
     'window',
   ];
   for (const k of keys) assert.ok(en[`win.${k}`], `missing win.${k}`);
