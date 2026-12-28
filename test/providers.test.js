@@ -24,6 +24,7 @@ const anthropic = require('../providers/anthropic');
 const xai = require('../providers/xai');
 const mistral = require('../providers/mistral');
 const opencode = require('../providers/opencode');
+const antigravity = require('../providers/antigravity');
 const { money } = require('../providers/util');
 
 const iso = (s) => Date.parse(s);
@@ -433,6 +434,127 @@ test('opencode: maps rolling, weekly and monthly usage windows', () => {
 test('opencode: rejects malformed or empty responses', () => {
   assert.equal(opencode.parseUsage({}).error, 'opencode_format');
   assert.equal(opencode.parseUsage({ usage: {} }).error, 'opencode_noquota');
+});
+
+// ---------- Google Antigravity ----------
+test('antigravity: parses groups into used percentages, plan and credits, ordered 5h before weekly', () => {
+  const r = antigravity.parseUsage(json('antigravity-usage.json'));
+  assert.equal(r.plan, 'Pro');
+  assert.equal(r.note, 'ag_credits');
+  assert.deepEqual(r.noteParams, { amount: '120' });
+  assert.deepEqual(
+    r.windows.map((w) => [w.key, w.percent, w.resetsAt]),
+    [
+      ['ag_gemini_5h', 57, iso('2030-01-01T15:00:00Z')],
+      ['ag_gemini_weekly', 30, iso('2030-01-08T00:00:00Z')],
+      ['ag_3p_5h', 15, iso('2030-01-01T14:30:00Z')],
+      ['ag_3p_weekly', 0, null],
+    ]
+  );
+});
+
+test('antigravity: handles unknown buckets, flat quotas shape and credits-only response', () => {
+  const unknown = antigravity.parseUsage({
+    groups: [
+      {
+        name: 'Special Models',
+        buckets: [{ id: 'special-daily', window: 'daily', remaining_fraction: 0.25, reset_time: '2030-01-02T00:00:00Z' }],
+      },
+    ],
+  });
+  assert.equal(unknown.windows[0].key, 'ag_special_daily');
+  assert.equal(unknown.windows[0].label, 'Special Models (daily)');
+  assert.equal(unknown.windows[0].percent, 75);
+
+  const flat = antigravity.parseUsage({
+    quotas: [{ modelGroup: 'Gemini Models', limitType: 'WEEKLY', remainingFraction: 0.4, resetTime: '2030-01-08T00:00:00Z' }],
+  });
+  assert.deepEqual(flat.windows, [{ key: 'ag_gemini_weekly', percent: 60, resetsAt: iso('2030-01-08T00:00:00Z') }]);
+
+  const creditsOnly = antigravity.parseUsage({ command: { data: { credits: { available: 42.5 } } } });
+  assert.deepEqual(creditsOnly.windows, []);
+  assert.equal(creditsOnly.note, 'ag_credits');
+  assert.deepEqual(creditsOnly.noteParams, { amount: '42.5' });
+});
+
+test('antigravity: handles non-SUCCESS envelopes and malformed/empty payloads', () => {
+  assert.equal(antigravity.parseUsage({ status: 'ERROR', error: 'Not signed in' }).error, 'antigravity_nologin');
+  assert.equal(antigravity.parseUsage({ status: 'ERROR', message: 'Check usage in Google AI Studio for GEMINI_API_KEY' }).error, 'antigravity_apikey');
+  assert.equal(antigravity.parseUsage({ status: 'ERROR', message: 'Something broke' }).error, 'antigravity_cli_error');
+  assert.equal(antigravity.parseUsage(null).error, 'antigravity_format');
+  assert.equal(antigravity.parseUsage({ command: { data: { groups: [] } } }).error, 'antigravity_noquota');
+});
+
+test('antigravity: parseJsonOutput tolerates leading banner text', () => {
+  const parsed = antigravity.parseJsonOutput('Loading...\n{"status":"SUCCESS","command":{"data":{"groups":[]}}}\n');
+  assert.equal(parsed.status, 'SUCCESS');
+  assert.equal(antigravity.parseJsonOutput('not json at all'), null);
+});
+
+test('antigravity: resolveCliCandidates respects explicit path and auto-detected paths', () => {
+  assert.deepEqual(antigravity.resolveCliCandidates({ antigravityCliPath: '  C:\\custom\\agy.exe  ' }), ['C:\\custom\\agy.exe']);
+  const localAppData = path.join('C:', 'Users', 'test', 'AppData', 'Local');
+  const expected = path.join(localAppData, 'agy', 'bin', 'agy.exe');
+  assert.deepEqual(
+    antigravity.resolveCliCandidates({}, { LOCALAPPDATA: localAppData }, (p) => p === expected),
+    [expected, 'agy']
+  );
+  assert.deepEqual(antigravity.resolveCliCandidates({}, {}, () => false), ['agy']);
+});
+
+test('antigravity: run handles disabled, success, ENOENT, timeout, old CLI and JSON error', async () => {
+  assert.equal((await antigravity.run({})).error, 'antigravity_disabled');
+
+  const ok = await antigravity.run(
+    { antigravityUseCli: true },
+    {
+      env: {},
+      existsSync: () => false,
+      execFileImpl: (_cmd, _args, _opts, cb) => cb(null, fixture('antigravity-usage.json'), ''),
+    }
+  );
+  assert.equal(ok.plan, 'Pro');
+  assert.equal(ok.windows.length, 4);
+
+  const missing = await antigravity.run(
+    { antigravityUseCli: true },
+    {
+      env: {},
+      existsSync: () => false,
+      execFileImpl: (_cmd, _args, _opts, cb) => cb(Object.assign(new Error('not found'), { code: 'ENOENT' }), '', ''),
+    }
+  );
+  assert.equal(missing.error, 'antigravity_nocli');
+
+  const timeout = await antigravity.run(
+    { antigravityUseCli: true },
+    {
+      env: {},
+      existsSync: () => false,
+      execFileImpl: (_cmd, _args, _opts, cb) => cb(Object.assign(new Error('timeout'), { killed: true }), '', ''),
+    }
+  );
+  assert.equal(timeout.error, 'antigravity_timeout');
+
+  const oldCli = await antigravity.run(
+    { antigravityUseCli: true },
+    {
+      env: {},
+      existsSync: () => false,
+      execFileImpl: (_cmd, _args, _opts, cb) => cb(new Error('exit 2'), '', 'unknown command: usage'),
+    }
+  );
+  assert.equal(oldCli.error, 'antigravity_oldcli');
+
+  const jsonErr = await antigravity.run(
+    { antigravityUseCli: true },
+    {
+      env: {},
+      existsSync: () => false,
+      execFileImpl: (_cmd, _args, _opts, cb) => cb(new Error('exit 1'), JSON.stringify({ status: 'ERROR', error: 'Please sign in' }), ''),
+    }
+  );
+  assert.equal(jsonErr.error, 'antigravity_nologin');
 });
 
 // ---------- currency helper ----------

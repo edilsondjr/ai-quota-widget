@@ -23,6 +23,7 @@ const BUILTIN_PROVIDERS = [
   require('./xai'),
   require('./mistral'),
   require('./opencode'),
+  require('./antigravity'),
 ];
 
 let PROVIDERS = BUILTIN_PROVIDERS;

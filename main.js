@@ -92,6 +92,7 @@ const DEFAULTS = {
     xai: false,
     mistral: false,
     opencode: false,
+    antigravity: false,
   },
   hiddenWindows: {},
   providerIntervals: {},
@@ -108,6 +109,8 @@ const DEFAULTS = {
   ollamaBillingDay: null,
   ollamaMonthlyCredits: null,
   claudeShowUnknown: false,
+  antigravityUseCli: false,
+  antigravityCliPath: '',
 };
 
 let win = null;

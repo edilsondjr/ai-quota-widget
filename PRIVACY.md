@@ -44,6 +44,9 @@ explicitly check for updates:
   (Codex), Command Code, Ollama, OpenRouter, DeepSeek, Moonshot, GitHub
   Copilot, Synthetic, NanoGPT, OpenAI API, Anthropic API, xAI and Mistral, plus
   OpenCode Go.
+- Your local Google Antigravity CLI (`agy usage --json`) when enabled in
+  Settings; the app invokes the installed CLI binary and does not read or store
+  its credentials.
 - The exact URL you configure for a custom provider.
 - Any local endpoint you configure for a custom provider.
 - GitHub's public releases API when you click **Check for updates**.

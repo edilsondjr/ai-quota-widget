@@ -61,6 +61,10 @@ test('every window key a provider can return has a label', () => {
     'nanogpt_daily_images',
     'mistral_month',
     'monthly',
+    'ag_gemini_5h',
+    'ag_gemini_weekly',
+    'ag_3p_5h',
+    'ag_3p_weekly',
     'window',
   ];
   for (const k of keys) assert.ok(en[`win.${k}`], `missing win.${k}`);

@@ -21,3 +21,11 @@ test('browser providers retain configuration while disabled or reconnecting', ()
   assert.equal(isConfigured({ canLogin: true, configured: true }), true);
   assert.equal(isConfigured({ canLogin: true, configured: false }, { action: 'login' }), false);
 });
+
+test('activator boolean fields mark local-CLI providers as configured', () => {
+  const meta = { fields: [{ key: 'antigravityUseCli', type: 'boolean', configures: true }], values: {}, secrets: {} };
+  assert.equal(isConfigured(meta), false);
+  assert.equal(isConfigured({ ...meta, values: { antigravityUseCli: false } }), false);
+  assert.equal(isConfigured({ ...meta, values: { antigravityUseCli: true } }), true);
+  assert.equal(isConfigured({ ...meta, values: { antigravityUseCli: true } }, { ok: false, error: 'antigravity_nocli' }), true);
+});

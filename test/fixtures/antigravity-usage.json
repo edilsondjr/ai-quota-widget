@@ -1,0 +1,51 @@
+{
+  "conversation_id": "",
+  "status": "SUCCESS",
+  "duration_seconds": 0.4,
+  "num_turns": 0,
+  "command": {
+    "name": "usage",
+    "data": {
+      "plan": "Pro",
+      "credits": {
+        "available": 120
+      },
+      "groups": [
+        {
+          "name": "Gemini Models",
+          "buckets": [
+            {
+              "id": "gemini-weekly",
+              "window": "weekly",
+              "remaining_fraction": 0.7,
+              "reset_time": "2030-01-08T00:00:00Z"
+            },
+            {
+              "id": "gemini-5h",
+              "window": "5h",
+              "remaining_fraction": 0.43,
+              "reset_time": "2030-01-01T15:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "Claude and GPT models",
+          "buckets": [
+            {
+              "id": "3p-weekly",
+              "window": "weekly",
+              "remaining_fraction": 1.0,
+              "reset_time": "1970-01-01T00:00:00Z"
+            },
+            {
+              "id": "3p-5h",
+              "window": "5h",
+              "remaining_fraction": 0.85,
+              "reset_time": "2030-01-01T14:30:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

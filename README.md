@@ -2,7 +2,7 @@
 
 A small always-on-top Windows widget that shows your AI usage quotas across providers in one place. One bar per usage window, with a countdown to the next reset.
 
-Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral** and **OpenCode Go**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral**, **OpenCode Go** and **Google Antigravity**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Also available in: [Português (pt-BR)](docs/README.pt-BR.md) · [Español](docs/README.es.md)
 
@@ -73,12 +73,13 @@ Most of these services do not offer an official quota API for subscriptions, so 
 | xAI (Grok) | `management-api.x.ai/v1/billing/teams/<team>/usage` (documented) | Management key and team ID in Settings |
 | Mistral | `api.mistral.ai/v1/billing/usage` + `/v1/billing/subscription` | API key with billing access |
 | OpenCode Go | `opencode.ai/zen/go/v1/usage` (console endpoint) | Go API key in Settings |
+| Google Antigravity | Local Antigravity CLI (`agy usage --json`) | Signed-in `agy` CLI (v1.5.22+) enabled in Settings |
 
 Each provider lives in its own file under [`providers/`](providers), so a broken endpoint is a one-file fix.
 
 Notes:
 
-- Only **Claude** and **ChatGPT** use browser sign-in. Every other service uses an API key in Settings.
+- Only **Claude** and **ChatGPT** use browser sign-in. **Google Antigravity** reads your quotas locally from the signed-in `agy` CLI (`agy usage --json`, v1.5.22+). Every other service uses an API key in Settings.
 - Google/Apple sign-in inside an embedded window is often refused by the provider. Use email code/link sign-in instead.
 - Ollama's newer plans meter a monthly USD credit (Pro $60, Max $300), not session/weekly limits. Set the renewal day in Settings if the estimate is off.
 - Unknown internal limits returned by Claude are hidden by default; you can show them in Settings.

@@ -278,21 +278,30 @@ function fieldText(meta, f, suffix) {
 function isProviderConfigured(meta, editing = false) {
   if (!editing || !draft) return window.providerState.isConfigured(meta, last.providers[meta.id]);
   const secrets = { ...meta.secrets };
+  const values = { ...meta.values };
   for (const field of meta.fields || []) {
-    if (field.type !== 'secret') continue;
-    if (draft.clear[field.key]) secrets[field.key] = false;
-    if ((draft.secrets[field.key] || '').trim()) secrets[field.key] = true;
+    if (field.type === 'secret') {
+      if (draft.clear[field.key]) secrets[field.key] = false;
+      if ((draft.secrets[field.key] || '').trim()) secrets[field.key] = true;
+    } else if (field.key in draft.values) {
+      values[field.key] = draft.values[field.key];
+    }
   }
-  return window.providerState.isConfigured({ ...meta, secrets }, last.providers[meta.id]);
+  return window.providerState.isConfigured({ ...meta, secrets, values }, last.providers[meta.id]);
 }
 
 function statusText(meta, p) {
+  const hasSecrets = (meta.fields || []).some((f) => f.type === 'secret');
   const secretSet = (meta.fields || []).some((f) => f.type === 'secret' && meta.secrets && meta.secrets[f.key]);
-  if (p && p.ok) return meta.canLogin ? t('s.status.signed_in') : t('s.status.key_set');
+  const activators = (meta.fields || []).filter((f) => f.configures);
+  if (p && p.ok) return meta.canLogin ? t('s.status.signed_in') : hasSecrets ? t('s.status.key_set') : t('s.status.configured');
   if (p && p.action === 'login') return t('s.status.signin_needed');
   if (p && p.action === 'key') return t('s.status.needs_key');
   if (secretSet) return t('s.status.key_set');
-  if (meta.custom && !(meta.fields || []).some((f) => f.type === 'secret')) return t('s.status.configured');
+  if (activators.length && !hasSecrets) {
+    return activators.every((f) => !!(meta.values && meta.values[f.key])) ? t('s.status.configured') : t('s.status.setup_needed');
+  }
+  if (meta.custom && !hasSecrets) return t('s.status.configured');
   return meta.canLogin ? t('s.status.signin_needed') : t('s.status.needs_key');
 }
 
@@ -1483,8 +1492,14 @@ function fieldEl(meta, f) {
 
   if (f.type === 'boolean') {
     const c = check(label, !!draft.values[f.key]);
-    c.input.onchange = () => (draft.values[f.key] = c.input.checked);
-    return c.wrap;
+    c.input.onchange = () => {
+      if (f.configures && c.input.checked && !isProviderConfigured(meta)) draft.enabled[meta.id] = true;
+      draft.values[f.key] = c.input.checked;
+    };
+    if (!hint) return c.wrap;
+    const frag = document.createDocumentFragment();
+    frag.append(c.wrap, el('div', 'hint', hint));
+    return frag;
   }
 
   if (f.type === 'number') {

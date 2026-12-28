@@ -2,6 +2,13 @@
 
 All notable changes to Quota Widget. Versions follow SemVer.
 
+## 0.16.0 - 2026-12-28
+
+### Added
+
+- **Google Antigravity** provider using the local Antigravity CLI (`agy usage --json`, v1.5.22+), with support for 5-hour and weekly quota windows, plan detection, and AI credit balances.
+- Support for activator boolean settings (`configures: true`) for local-CLI providers in Settings.
+
 ## 0.15.1 - 2026-10-29
 
 ### Changed
