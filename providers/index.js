@@ -32,6 +32,7 @@ const BUILTIN_PROVIDERS = [
   require('./amp'),
   require('./factory'),
   require('./kiro'),
+  require('./pixellab'),
 ];
 
 let PROVIDERS = BUILTIN_PROVIDERS;

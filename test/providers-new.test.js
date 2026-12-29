@@ -11,6 +11,7 @@ const qwen = require('../providers/qwen');
 const amp = require('../providers/amp');
 const factory = require('../providers/factory');
 const kiro = require('../providers/kiro');
+const pixellab = require('../providers/pixellab');
 
 const iso = (s) => Date.parse(s);
 
@@ -238,4 +239,31 @@ test('kiro: maps credits, free trial and plan title', () => {
   assert.equal(kiro.regionFromArn('arn:aws:codewhisperer:eu-central-1:123:profile/x'), 'eu-central-1');
   assert.equal(kiro.regionFromArn('not-an-arn'), 'us-east-1');
   assert.equal(kiro.regionFromArn(''), 'us-east-1');
+});
+
+// ---------- PixelLab ----------
+test('pixellab: maps subscription generations and USD credits', () => {
+  const r = pixellab.parseBalance({
+    credits: { type: 'usd', usd: 1.25 },
+    subscription: {
+      type: 'generations',
+      status: 'active',
+      plan: 'Tier 2: Pixel Artisan',
+      generations: 1281,
+      total: 5000,
+    },
+  });
+  assert.equal(r.plan, 'Tier 2: Pixel Artisan');
+  assert.equal(r.windows.length, 1);
+  assert.equal(r.windows[0].key, 'pixellab_generations');
+  assert.ok(Math.abs(r.windows[0].percent - ((5000 - 1281) / 5000) * 100) < 1e-9);
+  assert.equal(r.windows[0].detail, '1281 / 5000');
+  assert.equal(r.note, 'credits_left');
+  assert.deepEqual(r.noteParams, { amount: '1.25' });
+
+  const creditsOnly = pixellab.parseBalance({ credits: { usd: 3 }, subscription: { status: 'inactive' } });
+  assert.deepEqual(creditsOnly.windows, []);
+  assert.equal(creditsOnly.note, 'credits_left');
+  assert.equal(pixellab.parseBalance({ credits: { usd: 0 } }).error, 'pixellab_noquota');
+  assert.equal(pixellab.parseBalance(null).error, 'pixellab_format');
 });

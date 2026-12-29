@@ -437,5 +437,14 @@
   "err.kiro_nokey": "Kiro の API キーが必要です。",
   "err.kiro_badkey": "Kiro の API キーが無効か、期限切れです。",
   "err.kiro_format": "Kiro が不明な形式を返しました（API 変更？）。",
-  "err.kiro_noquota": "Kiro は使用量制限を返しませんでした。"
+  "err.kiro_noquota": "Kiro は使用量制限を返しませんでした。",
+
+  "p.pixellab.pixellabApiKey": "API トークン",
+  "p.pixellab.pixellabApiKey.hint": "PixelLab アカウントの設定で API トークンを作成します。",
+  "p.pixellab.pixellabApiKey.ph": "pixellab.ai/account",
+  "win.pixellab_generations": "生成回数",
+  "err.pixellab_nokey": "PixelLab の API トークンが必要です。",
+  "err.pixellab_badkey": "PixelLab の API トークンが無効か、権限がありません。",
+  "err.pixellab_format": "PixelLab が不明な形式を返しました（API 変更？）。",
+  "err.pixellab_noquota": "PixelLab は残高データを返しませんでした。"
 }

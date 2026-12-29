@@ -437,5 +437,14 @@
   "err.kiro_nokey": "Kiro API key required.",
   "err.kiro_badkey": "Kiro API key is invalid or expired.",
   "err.kiro_format": "Kiro responded in an unknown format (API changed?).",
-  "err.kiro_noquota": "Kiro returned no usage limits."
+  "err.kiro_noquota": "Kiro returned no usage limits.",
+
+  "p.pixellab.pixellabApiKey": "API token",
+  "p.pixellab.pixellabApiKey.hint": "Create an API token in your PixelLab account settings.",
+  "p.pixellab.pixellabApiKey.ph": "pixellab.ai/account",
+  "win.pixellab_generations": "Generations",
+  "err.pixellab_nokey": "PixelLab API token required.",
+  "err.pixellab_badkey": "PixelLab API token is invalid or lacks permission.",
+  "err.pixellab_format": "PixelLab responded in an unknown format (API changed?).",
+  "err.pixellab_noquota": "PixelLab returned no balance data."
 }

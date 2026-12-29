@@ -31,6 +31,7 @@ test('secret keys are derived from the provider declarations', () => {
     'ampApiKey',
     'factoryApiKey',
     'kiroApiKey',
+    'pixellabApiKey',
   ]);
 });
 

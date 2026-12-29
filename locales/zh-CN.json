@@ -437,5 +437,14 @@
   "err.kiro_nokey": "需要 Kiro API 密钥。",
   "err.kiro_badkey": "Kiro API 密钥无效或已过期。",
   "err.kiro_format": "Kiro 返回了未知格式（API 已更改？）。",
-  "err.kiro_noquota": "Kiro 未返回用量限制。"
+  "err.kiro_noquota": "Kiro 未返回用量限制。",
+
+  "p.pixellab.pixellabApiKey": "API 令牌",
+  "p.pixellab.pixellabApiKey.hint": "在 PixelLab 账户设置中创建 API 令牌。",
+  "p.pixellab.pixellabApiKey.ph": "pixellab.ai/account",
+  "win.pixellab_generations": "生成次数",
+  "err.pixellab_nokey": "需要 PixelLab API 令牌。",
+  "err.pixellab_badkey": "PixelLab API 令牌无效或缺少权限。",
+  "err.pixellab_format": "PixelLab 返回了未知格式（API 已更改？）。",
+  "err.pixellab_noquota": "PixelLab 未返回余额数据。"
 }

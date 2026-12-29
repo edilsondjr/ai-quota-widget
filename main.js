@@ -101,6 +101,7 @@ const DEFAULTS = {
     amp: false,
     factory: false,
     kiro: false,
+    pixellab: false,
   },
   hiddenWindows: {},
   providerIntervals: {},

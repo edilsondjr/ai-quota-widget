@@ -437,5 +437,14 @@
   "err.kiro_nokey": "Kiro-API-Schlüssel erforderlich.",
   "err.kiro_badkey": "Der Kiro-API-Schlüssel ist ungültig oder abgelaufen.",
   "err.kiro_format": "Kiro hat in einem unbekannten Format geantwortet (API geändert?).",
-  "err.kiro_noquota": "Kiro hat keine Nutzungslimits zurückgegeben."
+  "err.kiro_noquota": "Kiro hat keine Nutzungslimits zurückgegeben.",
+
+  "p.pixellab.pixellabApiKey": "API-Token",
+  "p.pixellab.pixellabApiKey.hint": "Erstelle ein API-Token in den Einstellungen deines PixelLab-Kontos.",
+  "p.pixellab.pixellabApiKey.ph": "pixellab.ai/account",
+  "win.pixellab_generations": "Generierungen",
+  "err.pixellab_nokey": "PixelLab-API-Token erforderlich.",
+  "err.pixellab_badkey": "Das PixelLab-API-Token ist ungültig oder hat keine Berechtigung.",
+  "err.pixellab_format": "PixelLab hat in einem unbekannten Format geantwortet (API geändert?).",
+  "err.pixellab_noquota": "PixelLab hat keine Guthabendaten zurückgegeben."
 }
