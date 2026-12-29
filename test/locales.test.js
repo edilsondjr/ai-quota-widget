@@ -78,6 +78,7 @@ test('every window key a provider can return has a label', () => {
     'kiro_credits',
     'kiro_free_trial',
     'pixellab_generations',
+    'elevenlabs_characters',
     'window',
   ];
   for (const k of keys) assert.ok(en[`win.${k}`], `missing win.${k}`);

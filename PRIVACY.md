@@ -43,8 +43,8 @@ explicitly check for updates:
 - API endpoints for the providers listed in the README: Claude, ChatGPT
   (Codex), Command Code, Ollama, OpenRouter, DeepSeek, Moonshot, GitHub
   Copilot, Synthetic, NanoGPT, OpenAI API, Anthropic API, xAI, Mistral, OpenCode
-  Go, Cursor, Windsurf, Zed, Qwen / Model Studio, Amp, Factory Droid, Kiro and
-  PixelLab.
+  Go, Cursor, Windsurf, Zed, Qwen / Model Studio, Amp, Factory Droid, Kiro,
+  PixelLab and ElevenLabs.
 - Your local Google Antigravity CLI (`agy usage --json`) when enabled in
   Settings; the app invokes the installed CLI binary and does not read or store
   its credentials.

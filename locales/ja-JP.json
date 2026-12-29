@@ -446,5 +446,14 @@
   "err.pixellab_nokey": "PixelLab の API トークンが必要です。",
   "err.pixellab_badkey": "PixelLab の API トークンが無効か、権限がありません。",
   "err.pixellab_format": "PixelLab が不明な形式を返しました（API 変更？）。",
-  "err.pixellab_noquota": "PixelLab は残高データを返しませんでした。"
+  "err.pixellab_noquota": "PixelLab は残高データを返しませんでした。",
+
+  "p.elevenlabs.elevenlabsApiKey": "API キー",
+  "p.elevenlabs.elevenlabsApiKey.hint": "ElevenLabs のプロフィールで API キーを作成します。",
+  "p.elevenlabs.elevenlabsApiKey.ph": "elevenlabs.io/app/settings/api-keys",
+  "win.elevenlabs_characters": "文字数（期間）",
+  "err.elevenlabs_nokey": "ElevenLabs の API キーが必要です。",
+  "err.elevenlabs_badkey": "ElevenLabs の API キーが無効か、権限がありません。",
+  "err.elevenlabs_format": "ElevenLabs が不明な形式を返しました（API 変更？）。",
+  "err.elevenlabs_noquota": "ElevenLabs は文字数枠を返しませんでした。"
 }

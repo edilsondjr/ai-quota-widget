@@ -2,6 +2,12 @@
 
 All notable changes to Quota Widget. Versions follow SemVer.
 
+## 0.19.0 - 2026-12-28
+
+### Added
+
+- **ElevenLabs** provider with an API key, character quota usage and reset time.
+
 ## 0.18.0 - 2026-12-28
 
 ### Added

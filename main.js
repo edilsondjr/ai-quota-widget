@@ -102,6 +102,7 @@ const DEFAULTS = {
     factory: false,
     kiro: false,
     pixellab: false,
+    elevenlabs: false,
   },
   hiddenWindows: {},
   providerIntervals: {},

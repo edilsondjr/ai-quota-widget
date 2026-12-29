@@ -2,7 +2,7 @@
 
 A small always-on-top Windows widget that shows your AI usage quotas across providers in one place. One bar per usage window, with a countdown to the next reset.
 
-Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral**, **OpenCode Go**, **Google Antigravity**, **Cursor**, **Windsurf**, **Gemini CLI**, **Zed**, **Qwen / Model Studio**, **Amp**, **Factory Droid**, **Kiro** and **PixelLab**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Currently supported: **Claude**, **ChatGPT (Codex)**, **Command Code**, **Ollama**, **OpenRouter**, **DeepSeek**, **Moonshot (Kimi)**, **GitHub Copilot**, **Synthetic**, **NanoGPT**, **OpenAI API**, **Anthropic API**, **xAI (Grok)**, **Mistral**, **OpenCode Go**, **Google Antigravity**, **Cursor**, **Windsurf**, **Gemini CLI**, **Zed**, **Qwen / Model Studio**, **Amp**, **Factory Droid**, **Kiro**, **PixelLab** and **ElevenLabs**. Adding a provider is a single file, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Also available in: [Português (pt-BR)](docs/README.pt-BR.md) · [Español](docs/README.es.md)
 
@@ -83,6 +83,7 @@ Most of these services do not offer an official quota API for subscriptions, so 
 | Factory Droid | `api.factory.ai/api/billing/limits` | API key in Settings |
 | Kiro | `q.<region>.amazonaws.com` (`GetUsageLimits`) | API key (and optional profile ARN) in Settings |
 | PixelLab | `api.pixellab.ai/v2/balance` (documented) | API token in Settings |
+| ElevenLabs | `api.elevenlabs.io/v1/user/subscription` (documented) | API key in Settings |
 
 Each provider lives in its own file under [`providers/`](providers), so a broken endpoint is a one-file fix.
 

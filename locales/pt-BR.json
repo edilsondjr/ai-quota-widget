@@ -446,5 +446,14 @@
   "err.pixellab_nokey": "Token de API do PixelLab obrigatório.",
   "err.pixellab_badkey": "O token de API do PixelLab é inválido ou sem permissão.",
   "err.pixellab_format": "O PixelLab respondeu em um formato desconhecido (a API mudou?).",
-  "err.pixellab_noquota": "O PixelLab não retornou dados de saldo."
+  "err.pixellab_noquota": "O PixelLab não retornou dados de saldo.",
+
+  "p.elevenlabs.elevenlabsApiKey": "Chave de API",
+  "p.elevenlabs.elevenlabsApiKey.hint": "Crie uma chave de API no perfil da sua conta ElevenLabs.",
+  "p.elevenlabs.elevenlabsApiKey.ph": "elevenlabs.io/app/settings/api-keys",
+  "win.elevenlabs_characters": "Caracteres (ciclo)",
+  "err.elevenlabs_nokey": "Chave de API do ElevenLabs obrigatória.",
+  "err.elevenlabs_badkey": "A chave de API do ElevenLabs é inválida ou sem permissão.",
+  "err.elevenlabs_format": "O ElevenLabs respondeu em um formato desconhecido (a API mudou?).",
+  "err.elevenlabs_noquota": "O ElevenLabs não retornou limite de caracteres."
 }

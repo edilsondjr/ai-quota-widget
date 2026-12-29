@@ -12,6 +12,7 @@ const amp = require('../providers/amp');
 const factory = require('../providers/factory');
 const kiro = require('../providers/kiro');
 const pixellab = require('../providers/pixellab');
+const elevenlabs = require('../providers/elevenlabs');
 
 const iso = (s) => Date.parse(s);
 
@@ -266,4 +267,25 @@ test('pixellab: maps subscription generations and USD credits', () => {
   assert.equal(creditsOnly.note, 'credits_left');
   assert.equal(pixellab.parseBalance({ credits: { usd: 0 } }).error, 'pixellab_noquota');
   assert.equal(pixellab.parseBalance(null).error, 'pixellab_format');
+});
+
+// ---------- ElevenLabs ----------
+test('elevenlabs: maps character usage, reset and tier', () => {
+  const r = elevenlabs.parseSubscription({
+    tier: 'creator',
+    character_count: 2500,
+    character_limit: 10000,
+    next_character_count_reset_unix: 1893492000,
+  });
+  assert.equal(r.plan, 'creator');
+  assert.deepEqual(r.windows, [
+    {
+      key: 'elevenlabs_characters',
+      percent: 25,
+      resetsAt: 1893492000 * 1000,
+      detail: '2500 / 10000',
+    },
+  ]);
+  assert.equal(elevenlabs.parseSubscription({ tier: 'free' }).error, 'elevenlabs_noquota');
+  assert.equal(elevenlabs.parseSubscription(null).error, 'elevenlabs_format');
 });

@@ -446,5 +446,14 @@
   "err.pixellab_nokey": "PixelLab-API-Token erforderlich.",
   "err.pixellab_badkey": "Das PixelLab-API-Token ist ungültig oder hat keine Berechtigung.",
   "err.pixellab_format": "PixelLab hat in einem unbekannten Format geantwortet (API geändert?).",
-  "err.pixellab_noquota": "PixelLab hat keine Guthabendaten zurückgegeben."
+  "err.pixellab_noquota": "PixelLab hat keine Guthabendaten zurückgegeben.",
+
+  "p.elevenlabs.elevenlabsApiKey": "API-Schlüssel",
+  "p.elevenlabs.elevenlabsApiKey.hint": "Erstelle einen API-Schlüssel in deinem ElevenLabs-Profil.",
+  "p.elevenlabs.elevenlabsApiKey.ph": "elevenlabs.io/app/settings/api-keys",
+  "win.elevenlabs_characters": "Zeichen (Zeitraum)",
+  "err.elevenlabs_nokey": "ElevenLabs-API-Schlüssel erforderlich.",
+  "err.elevenlabs_badkey": "Der ElevenLabs-API-Schlüssel ist ungültig oder hat keine Berechtigung.",
+  "err.elevenlabs_format": "ElevenLabs hat in einem unbekannten Format geantwortet (API geändert?).",
+  "err.elevenlabs_noquota": "ElevenLabs hat kein Zeichenkontingent zurückgegeben."
 }

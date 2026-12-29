@@ -446,5 +446,14 @@
   "err.pixellab_nokey": "PixelLab API token required.",
   "err.pixellab_badkey": "PixelLab API token is invalid or lacks permission.",
   "err.pixellab_format": "PixelLab responded in an unknown format (API changed?).",
-  "err.pixellab_noquota": "PixelLab returned no balance data."
+  "err.pixellab_noquota": "PixelLab returned no balance data.",
+
+  "p.elevenlabs.elevenlabsApiKey": "API key",
+  "p.elevenlabs.elevenlabsApiKey.hint": "Create an API key in your ElevenLabs profile.",
+  "p.elevenlabs.elevenlabsApiKey.ph": "elevenlabs.io/app/settings/api-keys",
+  "win.elevenlabs_characters": "Characters (cycle)",
+  "err.elevenlabs_nokey": "ElevenLabs API key required.",
+  "err.elevenlabs_badkey": "ElevenLabs API key is invalid or lacks permission.",
+  "err.elevenlabs_format": "ElevenLabs responded in an unknown format (API changed?).",
+  "err.elevenlabs_noquota": "ElevenLabs returned no character allowance."
 }

@@ -446,5 +446,14 @@
   "err.pixellab_nokey": "需要 PixelLab API 令牌。",
   "err.pixellab_badkey": "PixelLab API 令牌无效或缺少权限。",
   "err.pixellab_format": "PixelLab 返回了未知格式（API 已更改？）。",
-  "err.pixellab_noquota": "PixelLab 未返回余额数据。"
+  "err.pixellab_noquota": "PixelLab 未返回余额数据。",
+
+  "p.elevenlabs.elevenlabsApiKey": "API 密钥",
+  "p.elevenlabs.elevenlabsApiKey.hint": "在 ElevenLabs 个人资料中创建 API 密钥。",
+  "p.elevenlabs.elevenlabsApiKey.ph": "elevenlabs.io/app/settings/api-keys",
+  "win.elevenlabs_characters": "字符数（周期）",
+  "err.elevenlabs_nokey": "需要 ElevenLabs API 密钥。",
+  "err.elevenlabs_badkey": "ElevenLabs API 密钥无效或缺少权限。",
+  "err.elevenlabs_format": "ElevenLabs 返回了未知格式（API 已更改？）。",
+  "err.elevenlabs_noquota": "ElevenLabs 未返回字符配额。"
 }

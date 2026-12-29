@@ -33,6 +33,7 @@ const BUILTIN_PROVIDERS = [
   require('./factory'),
   require('./kiro'),
   require('./pixellab'),
+  require('./elevenlabs'),
 ];
 
 let PROVIDERS = BUILTIN_PROVIDERS;
