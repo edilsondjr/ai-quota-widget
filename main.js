@@ -11,6 +11,15 @@ const { prepareDataDir, sanitizeLegacyConfig, writeJsonAtomic } = require('./app
 const { checkForUpdates, RELEASES_URL } = require('./update');
 const { isConfigured } = require('./renderer/provider-state');
 
+// Memory: the widget is a small static UI. Software compositing plus in-process
+// network/GPU services avoid two extra Chromium processes and the large GPU heap.
+// Set QUOTAWIDGET_HW_ACCEL=1 to restore Chromium's default hardware acceleration.
+if (process.env.QUOTAWIDGET_HW_ACCEL !== '1') {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('in-process-gpu');
+  app.commandLine.appendSwitch('enable-features', 'NetworkServiceInProcess2');
+}
+
 // The provider list = built-ins + user-defined custom providers from config.
 // SETTING_FIELDS/SECRET_KEYS are rebuilt whenever the custom list changes.
 let SETTING_FIELDS = [];
@@ -509,6 +518,7 @@ function createWindow() {
       nodeIntegration: false,
       sandbox: true,
       webviewTag: false,
+      spellcheck: false,
     },
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -664,7 +674,7 @@ function openLogin(id) {
     height: 740,
     title: t('login.title', { name: p.name }),
     autoHideMenuBar: true,
-    webPreferences: { partition, contextIsolation: true, nodeIntegration: false, sandbox: true, webviewTag: false },
+    webPreferences: { partition, contextIsolation: true, nodeIntegration: false, sandbox: true, webviewTag: false, spellcheck: false },
   });
   hardenWebContents(w.webContents, { allowHttpsPopups: true, partition });
   w.loadURL(p.loginUrl);

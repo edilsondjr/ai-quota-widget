@@ -31,16 +31,22 @@ Then pick what you want:
 
 The first `npm install` downloads Electron (about 100 MB) and the first `npm run dist` downloads the installer tooling, so expect a few minutes and an internet connection.
 
-## Installer size
+## Installer size and memory use
 
 The Windows build uses maximum compression and a solid 7z payload. Differential
 packages are disabled because the app checks GitHub releases and opens the release
 page for a full installer download; it does not use differential updates.
 
-Electron's bundled language resources are limited to the app's six supported
-languages: English, Spanish, Portuguese (Brazil), Chinese (Simplified), Japanese
-and German. Electron may also retain regional variants such as `es-419`.
-The Chromium runtime, graphics libraries and license notices remain included.
+`build/afterPack.js` trims Electron runtime files the widget does not use
+(`dxcompiler.dll`, `vk_swiftshader*`, `vulkan-1.dll`, `d3dcompiler_47.dll`,
+`electron_wer.dll`) and keeps only the `en-US` Chromium locale pack. The app UI
+still ships its six languages in `locales/*.json`. The Chromium runtime, ffmpeg
+and license notices remain included.
+
+At runtime the app disables hardware acceleration and keeps Chromium's GPU and
+network services in the main process, which cuts idle memory to two processes.
+Set `QUOTAWIDGET_HW_ACCEL=1` to restore Chromium's default hardware acceleration
+(for example, if software rendering causes problems on a machine).
 
 ## Installing the result
 

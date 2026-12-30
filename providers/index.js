@@ -55,6 +55,9 @@ async function collect(id, cfg) {
     return { ...base, ...r, ok: !!r.windows && !r.error };
   } catch (e) {
     return { ...base, ok: false, error: String(e && e.message ? e.message : e) };
+  } finally {
+    // Free the provider's hidden Chromium renderer as soon as the run is over.
+    dropHidden(id);
   }
 }
 

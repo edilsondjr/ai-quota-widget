@@ -2,6 +2,14 @@
 
 All notable changes to Quota Widget. Versions follow SemVer.
 
+## 0.19.1 - 2026-12-29
+
+### Changed
+
+- Lower idle memory use: the widget runs with software compositing and in-process network/GPU services (2 processes instead of 4–6) and releases hidden provider browser pages right after each refresh.
+- Smaller Windows installer: trims unused Electron runtime files (WebGPU/Vulkan/Direct3D shader compilers and the Windows Error Reporting shim) and ships only the `en-US` Chromium language pack; the app UI keeps its six languages.
+- `QUOTAWIDGET_HW_ACCEL=1` restores Chromium's default hardware acceleration for troubleshooting.
+
 ## 0.19.0 - 2026-12-28
 
 ### Added

@@ -23,6 +23,7 @@ const secureWebPreferences = (partition) => ({
   nodeIntegration: false,
   sandbox: true,
   webviewTag: false,
+  spellcheck: false,
 });
 
 function hardenSession(id) {
@@ -68,7 +69,31 @@ function cleanUA(id) {
 }
 
 // ---------- fetch inside a real page ----------
+// The hidden page holds a full Chromium renderer, so keep it only while a request
+// needs it: collect() drops it right after each run, and this idle timer is a
+// safety net for any other caller.
 const hidden = new Map();
+const idleTimers = new Map();
+const HIDDEN_IDLE_MS = Number(process.env.QUOTAWIDGET_HIDDEN_IDLE_MS) > 0 ? Number(process.env.QUOTAWIDGET_HIDDEN_IDLE_MS) : 60000;
+
+function clearIdle(id) {
+  const timer = idleTimers.get(id);
+  if (timer) clearTimeout(timer);
+  idleTimers.delete(id);
+}
+
+function armIdle(id, win) {
+  clearIdle(id);
+  const timer = setTimeout(() => {
+    idleTimers.delete(id);
+    if (hidden.get(id) === win) {
+      hidden.delete(id);
+      if (!win.isDestroyed()) win.destroy();
+    }
+  }, HIDDEN_IDLE_MS);
+  if (typeof timer.unref === 'function') timer.unref();
+  idleTimers.set(id, timer);
+}
 
 async function getHidden(id, origin) {
   let win = hidden.get(id);
@@ -89,11 +114,13 @@ async function getHidden(id, origin) {
   } catch (_) {
     /* even on a load error the origin context may still work */
   }
+  armIdle(id, win);
   return win;
 }
 
 async function pageFetch(id, origin, url, headers = {}, opts = {}) {
   const win = await getHidden(id, origin);
+  clearIdle(id);
   const method = opts.method || 'GET';
   const body = opts.body != null ? JSON.stringify(opts.body) : null;
   const js = `(async () => {
@@ -105,18 +132,28 @@ async function pageFetch(id, origin, url, headers = {}, opts = {}) {
       return { status: r.status, url: r.url, text: t };
     } catch (e) { return { status: 0, error: String(e) }; }
   })()`;
-  return win.webContents.executeJavaScript(js);
+  try {
+    return await win.webContents.executeJavaScript(js);
+  } finally {
+    armIdle(id, win);
+  }
 }
 
 async function pageEval(id, origin, js) {
   const win = await getHidden(id, origin);
-  return win.webContents.executeJavaScript(js);
+  clearIdle(id);
+  try {
+    return await win.webContents.executeJavaScript(js);
+  } finally {
+    armIdle(id, win);
+  }
 }
 
 function dropHidden(id) {
+  clearIdle(id);
   const win = hidden.get(id);
-  if (win && !win.isDestroyed()) win.destroy();
   hidden.delete(id);
+  if (win && !win.isDestroyed()) win.destroy();
 }
 
 async function clearSession(id) {

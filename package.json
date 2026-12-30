@@ -1,6 +1,6 @@
 {
   "name": "quota-widget",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "description": "Always-on-top Windows widget that tracks your AI usage quotas across providers, with reset countdowns",
   "main": "main.js",
   "scripts": {
@@ -19,13 +19,9 @@
     "productName": "Quota Widget",
     "compression": "maximum",
     "electronLanguages": [
-      "de",
-      "en-US",
-      "es",
-      "ja",
-      "pt-BR",
-      "zh-CN"
+      "en-US"
     ],
+    "afterPack": "./build/afterPack.js",
     "files": [
       "main.js",
       "app-data.js",
